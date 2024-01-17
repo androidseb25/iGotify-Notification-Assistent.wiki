@@ -1,0 +1,1 @@
+The wiki will be updated everytime and more pages will come.
