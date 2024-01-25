@@ -58,11 +58,11 @@ Description=iGotify
 
 [Service]
 WorkingDirectory=<PATH_TO_THE_BINARIES>
-ExecStart="<PATH_TO_DOTNET> <PATH_TO_THE_BINARIES>/iGotify Notification Assistent.dll"
+ExecStart=<PATH_TO_DOTNET> '<PATH_TO_THE_BINARIES>/iGotify Notification Assist.dll'
 Restart=always
 RestartSec=10
 KillSignal=SIGINT
-SyslogIdentifier=log.antoniocampos
+SyslogIdentifier=log.igotify
 #User=root
 Environment="ASPNETCORE_ENVIRONMENT=Production"
 Environment="IGOTIFY_CLIENT_TOKEN=<CLIENT_TOKEN>"      # create a client in gotify an add here the client token
