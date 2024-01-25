@@ -14,7 +14,7 @@ The app to receiving the gotify notification you can download [here](https://app
 
 ## Topics
 
-* [https://github.com/androidseb25/iGotify-Notification-Assistent/wiki/Contributing](Contributing)
-* [https://github.com/androidseb25/iGotify-Notification-Assistent/wiki/Installation-Docker](Installation-Docker)
-* [https://github.com/androidseb25/iGotify-Notification-Assistent/wiki/Installation-Service](Installation-Service)
-* [https://github.com/androidseb25/iGotify-Notification-Assistent/wiki/References](References)
+* (Contributing)[https://github.com/androidseb25/iGotify-Notification-Assistent/wiki/Contributing]
+* (Installation-Docker)[https://github.com/androidseb25/iGotify-Notification-Assistent/wiki/Installation---Docker]
+* (Installation-Service)[https://github.com/androidseb25/iGotify-Notification-Assistent/wiki/Installation---Service]
+* (References)[https://github.com/androidseb25/iGotify-Notification-Assistent/wiki/References]
