@@ -13,3 +13,8 @@ The app to receiving the gotify notification you can download [here](https://app
 [![Download on the App Store](https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/de-de?size=350&amp;releaseDate=1702425600)](https://apps.apple.com/de/app/igotify/id6473452512?itsct=apps_box_badge&amp;itscg=30200)
 
 ## Topics
+
+* [https://github.com/androidseb25/iGotify-Notification-Assistent/wiki/Contributing](Contributing)
+* [https://github.com/androidseb25/iGotify-Notification-Assistent/wiki/Installation-Docker](Installation-Docker)
+* [https://github.com/androidseb25/iGotify-Notification-Assistent/wiki/Installation-Service](Installation-Service)
+* [https://github.com/androidseb25/iGotify-Notification-Assistent/wiki/References](References)
