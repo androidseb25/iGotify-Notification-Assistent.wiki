@@ -34,7 +34,7 @@ unzip iGotify-Notification-Service-amd64-v$RELEASE.zip
 mv iGotify-Notification-Service-amd64 /opt/iGotify
 
 # cleanup
-rm iGotify-Notification-Service-amd64-v$RELEASE.zip
+rm -rf iGotify-Notification-Service-amd64-v$RELEASE.zip
 
 # get variables with locations
 DOTNET=$(which dotnet)
