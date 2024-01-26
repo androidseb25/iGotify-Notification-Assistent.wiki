@@ -7,7 +7,7 @@ You can run the Assistent as a service under any linux distribution. Please be a
 ### Dependencies for Alpine
 ```bash
 apk update
-apk add libstdc++ icu-libs
+apk add libstdc++ icu-libs wget curl bash
 ```
 
 ### Default installation part on any Linux
@@ -30,12 +30,18 @@ unzip iGotify-Notification-Service-amd64-v$RELEASE.zip
 # move them to a more suitable directory
 mv iGotify-Notification-Service-amd64 /opt/iGotify
 
+# cleanup
+rm iGotify-Notification-Service-amd64-v$RELEASE.zip
+
 # get variables with locations
 DOTNET=$(which dotnet)
 IGOTIFY=/opt/iGotify
-read -ep "Please enter the Client Token: " TOKEN
-read -ep "Please enter the Gotify URL with port if not 443 (f.e.: http://localhost:8680 or https://igotify.mydomain.example): " GOTIFYURL
 
+# Please enter the Client Token
+read TOKEN
+
+# Please enter the Gotify URL with port if not 443 (f.e.: http://localhost:8680 or https://igotify.mydomain.example)
+read GOTIFYURL
 ```
 
 ### Serivce Part on *systemd Linux*
