@@ -4,7 +4,7 @@ You can run the Assistent as an service under any linux distribution.
 
 ## Let's get started
 
-1. Download and install dotnet on you're system
+1. Download and install dotnet on your system
 
 ```bash
 curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin -c 8.0
@@ -29,13 +29,14 @@ dotnet --version
 5. download the latest binary source from GitHub and choose the correct architecture
 
 ```bash
-wget https://github.com/androidseb25/iGotify-Notification-Assist/releases/download/v1.1.0/iGotify-Notification-Service-amd64-v1.1.0.zip
+RELEASE=$(curl -s https://api.github.com/repos/androidseb25/iGotify-Notification-Assistent/releases/latest | grep "tag_name" | awk '{print substr($2, 3, length($2)-4) }')
+wget https://github.com/androidseb25/iGotify-Notification-Assist/releases/download/v$RELEASE/iGotify-Notification-Service-amd64-v$RELEASE.zip
 ```
 
 6. unzip the binaries
 
 ```bash
-unzip iGotify-Notification-Service-amd64-v1.1.0.zip
+unzip iGotify-Notification-Service-amd64-v$RELEASE.zip
 ```
 
 7. get the current path of dotnet for ExecStart of the service
@@ -44,7 +45,7 @@ unzip iGotify-Notification-Service-amd64-v1.1.0.zip
 which dotnet
 ```
 
-8. create a systemd service on you're system
+8. create a systemd service on your system
 
 ```bash
 nano /etc/systemd/system/iGotify.service
@@ -86,7 +87,7 @@ sudo systemctl start iGotify
 sudo systemctl enable iGotify
 ```
 
-12. run the following command to add changed on the file
+12. run the following command to add changes on the file
 
 ```bash
 systemctl daemon-reload
