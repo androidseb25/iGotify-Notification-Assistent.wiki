@@ -1,6 +1,9 @@
 # iGotify Notification Assistent - Service
 
-You can run the Assistent as a service under any linux distribution. Please be aware of the *difference between systemd and openrc-run* services (both are described)
+You can run the Assistent as a service under any linux distribution.
+
+> [!IMPORTANT]
+> Please be aware of the difference between **systemd** and **openrc-run** services (both are described)
 
 ## Let's get started
 
