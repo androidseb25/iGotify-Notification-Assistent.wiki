@@ -25,7 +25,7 @@ source ~/.bashrc
 
 # Download the latest version of my Assistant binaries
 RELEASE=$(curl -s https://api.github.com/repos/androidseb25/iGotify-Notification-Assistent/releases/latest | grep "tag_name" | awk '{print substr($2, 3, length($2)-4) }')
-wget https://github.com/androidseb25/iGotify-Notification-Assist/releases/download/v$RELEASE/iGotify-Notification-Service-amd64-v$RELEASE.zip
+wget https://github.com/androidseb25/iGotify-Notification-Assistent/releases/download/v$RELEASE/iGotify-Notification-Service-amd64-v$RELEASE.zip
 
 # unzip them
 unzip iGotify-Notification-Service-amd64-v$RELEASE.zip
