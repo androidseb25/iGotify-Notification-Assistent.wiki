@@ -2,6 +2,9 @@
 
 You can run the Assistent as a service under any linux distribution.
 
+> [!NOTE]
+> Thanks to @nicedevil007 for writing this installation guide for linux
+
 > [!IMPORTANT]
 > Please be aware of the difference between **systemd** and **openrc-run** services (both are described)
 
