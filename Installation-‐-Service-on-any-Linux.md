@@ -8,6 +8,9 @@ You can run the Assistent as a service under any linux distribution.
 > [!IMPORTANT]
 > Please be aware of the difference between **systemd** and **openrc-run** services (both are described)
 
+> [!IMPORTANT]
+> If you update you're distribution please check if iGotify service is running to receive notification
+
 ## Let's get started
 
 ### Dependencies for Alpine
@@ -42,12 +45,6 @@ rm -rf iGotify-Notification-Service-amd64-v$RELEASE.zip
 # get variables with locations
 DOTNET=$(which dotnet)
 IGOTIFY=/opt/iGotify
-
-# Please enter the Client Token
-read TOKEN
-
-# Please enter the Gotify URL with port if not 443 (f.e.: http://localhost:8680 or https://igotify.mydomain.example)
-read GOTIFYURL
 ```
 
 ### Serivce Part on *systemd Linux*
@@ -66,8 +63,6 @@ KillSignal=SIGINT
 SyslogIdentifier=log.igotify
 #User=root
 Environment="ASPNETCORE_ENVIRONMENT=Production"
-Environment="IGOTIFY_CLIENT_TOKEN=$TOKEN"      # create a client in gotify an add here the client token
-Environment="GOTIFY_SERVER_URL=$GOTIFYURL"  # gotify server url 
 Environment="ASPNETCORE_URLS=http://0.0.0.0:8681"
 TimeoutStopSec=30
 
@@ -128,13 +123,11 @@ systemctl status iGotify
 
 ```bash
 # openrc-run version
-serice iGotify status
+service iGotify status
 ```
 
 Run the service in the foreground to get more debug information (Enter your variables)
 ```bash
-export IGOTIFY_CLIENT_TOKEN=<TOKEN>
-export GOTIFY_SERVER_URL="<GOTIFY_SERVER_URL>"
 export ASPNETCORE_URLS="http://0.0.0.0:8681"
 export ASPNETCORE_ENVIRONMENT=Production
 /root/.dotnet/dotnet '/opt/iGotify/iGotify Notification Assist.dll'
