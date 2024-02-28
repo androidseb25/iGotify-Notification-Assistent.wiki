@@ -4,10 +4,7 @@
 2. Please use the latest and recommended version of docker and docker compose
 3. Copy the code down below in the yaml file
 4. Start the stack for the first time and setup up gotify
-5. after you logged in in gotify go to clients and create a client
-6. after you created the client copy the client token
-7. stop the compose and paste the client token in the environment variable `IGOTIFY_USER_TOKEN`
-8. execute `docker compose up -d` to start the docker compose
+5. execute `docker compose up -d` to start the docker compose
 
 &nbsp;
 ### Needed environment variables
