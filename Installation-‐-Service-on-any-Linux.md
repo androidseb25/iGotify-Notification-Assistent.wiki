@@ -82,8 +82,6 @@ systemctl enable --now iGotify.service
 # create openrc-run service file
 cat <<EOF >/etc/init.d/iGotify
 #!/sbin/openrc-run
-export IGOTIFY_CLIENT_TOKEN=$TOKEN
-export GOTIFY_SERVER_URL="$GOTIFYURL"
 export ASPNETCORE_URLS="http://0.0.0.0:8681"
 export ASPNETCORE_ENVIRONMENT=Production
 
