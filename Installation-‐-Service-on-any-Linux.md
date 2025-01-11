@@ -22,7 +22,7 @@ apk add libstdc++ icu-libs wget curl bash
 ### Default installation part on any Linux
 ```bash
 # Download and install dotnet on your system
-curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin -c 8.0
+curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin -c 9.0
 
 # Add dotnet to `$PATH`
 echo 'export DOTNET_ROOT=$HOME/.dotnet' >> ~/.bashrc
