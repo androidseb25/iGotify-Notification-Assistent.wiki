@@ -108,7 +108,7 @@ service iGotify start
 
 ## Hints for Debugging
 
-Make sure you are on version 8 of dotnet
+Make sure you are on version 9 of dotnet
 ```bash
 dotnet --version
 ```
