@@ -27,7 +27,7 @@ It bridges [Gotify](https://gotify.net/) - a self-hosted push notification serve
 
 ```
 ┌─────────────┐    WebSocket     ┌──────────────────────┐    HTTPS      ┌─────────────┐   APNs      ┌─────────────┐
-│   Gotify    │ ──────────────▶ │ iGotify Assistant    │ ───────────▶ │   SecNtfy   │ ─────────▶ │  iOS Device │
+│   Gotify    │ ──────────────▶  │ iGotify Assistant    │ ───────────▶  │   SecNtfy   │ ─────────▶  │  iOS Device │
 │   Server    │                  │ (Notification Relay) │               │   Service   │             │  (iGotify)  │
 └─────────────┘                  └──────────────────────┘               └─────────────┘             └─────────────┘
 ```
