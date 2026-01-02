@@ -25,11 +25,11 @@ It bridges [Gotify](https://gotify.net/) - a self-hosted push notification serve
 
 ### How it works
 
-```
-┌─────────────┐    WebSocket     ┌──────────────────────┐    HTTPS      ┌─────────────┐   APNs      ┌─────────────┐
-│   Gotify    │ ──────────────▶ │ iGotify Assistant    │ ───────────▶ │   SecNtfy   │ ─────────▶ │  iOS Device │
-│   Server    │                  │ (Notification Relay) │               │   Service   │             │  (iGotify)  │
-└─────────────┘                  └──────────────────────┘               └─────────────┘             └─────────────┘
+```mermaid
+flowchart LR
+    A[Gotify Server] -->|WebSocket| B[iGotify Assistant]
+    B -->|HTTPS| C[SecNtfy Service]
+    C -->|APNs| D[iOS Device]
 ```
 
 1. **Gotify** receives a notification (e.g., from your server, automation, or app)
