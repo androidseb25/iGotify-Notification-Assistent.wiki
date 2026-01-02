@@ -686,11 +686,11 @@ proxy_read_timeout      1m;
 
 | Status | Feature | Issue |
 |--------|---------|-------|
-| 🏁 Progress finished | Custom Notifications | [#45](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/45) |
-| 🏁 Progress finished | Local Docker Network Option | [#59](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/59) |
-| 🏁 Progress finished | App and Contact Images for Notifications | [#64](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/64) |
-| 🏁 Progress finished | FaceID Implementation | [#62](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/62) |
-| 📝 Planned | macOS Native Application | [#47](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/47) |
+| 📝 Planned 202X | macOS Native Application | [#47](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/47) |
+| 📝 Planned 2026 | Add Message Extras support | [#139](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/139) |
+| 📝 Planned 2026 | Custom sound and vibration | [#141](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/141) |
+| 📝 Planned 2026 | Show Expanded Notification in View | [#163](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/163) |
+| 📝 Planned 2026 | Show more Messgaes via filter | [#191](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/191) |
 
 ---
 
