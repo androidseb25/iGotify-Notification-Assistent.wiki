@@ -690,7 +690,7 @@ proxy_read_timeout      1m;
 | 📝 Planned 2026 | Add Message Extras support | [#139](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/139) |
 | 📝 Planned 2026 | Custom sound and vibration | [#141](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/141) |
 | 📝 Planned 2026 | Show Expanded Notification in View | [#163](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/163) |
-| 📝 Planned 2026 | Show more Messgaes via filter | [#191](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/191) |
+| 📝 Planned 2026 | Show more Messages via filter | [#191](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/191) |
 
 ---
 
