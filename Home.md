@@ -432,7 +432,7 @@ After installation, open the iGotify app on your iOS device.
 
 On the first start, you'll see the welcome screen. Tap the button to continue with the setup.
 
-<a href="https://raw.githubusercontent.com/wiki/androidseb25/iGotify-Notification-Assistent/images/01.png"><img src="images/01.png" width="250"></a>
+<a href="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/01.png"><img src="images/01.png" width="250"></a>
 
 ### Step 2: Enter Server URLs
 
@@ -444,7 +444,7 @@ Enter your server URLs in the corresponding fields:
 > [!TIP]
 > If your server uses a non-standard port, enter it in the dedicated port field instead of including it in the URL.
 
-<a href="https://raw.githubusercontent.com/wiki/androidseb25/iGotify-Notification-Assistent/images/02.png"><img src="images/02.png" width="250"></a>
+<a href="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/02.png"><img src="images/02.png" width="250"></a>
 
 After the URL validation is complete, enter your Gotify login credentials.
 
@@ -452,7 +452,7 @@ After the URL validation is complete, enter your Gotify login credentials.
 
 If everything is configured correctly, you're logged in and ready to receive notifications.
 
-<a href="https://raw.githubusercontent.com/wiki/androidseb25/iGotify-Notification-Assistent/images/03.png"><img src="images/03.png" width="250"></a>
+<a href="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/03.png"><img src="images/03.png" width="250"></a>
 
 You will now receive background notifications whenever Gotify receives a message.
 
