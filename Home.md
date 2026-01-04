@@ -23,6 +23,10 @@ It bridges [Gotify](https://gotify.net/) - a self-hosted push notification serve
 
 [![Download on the App Store](https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=350&releaseDate=1702425600)](https://apps.apple.com/app/igotify/id6473452512?itsct=apps_box_badge&itscg=30200)
 
+or 
+
+[AppStore Link](https://apps.apple.com/app/igotify/id6473452512)
+
 ### How it works
 
 ```mermaid
