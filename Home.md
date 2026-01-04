@@ -351,17 +351,17 @@ You can run the assistant as a service on any Linux distribution using the insta
 Run the following command as root:
 
 ```bash
-curl -sSL https://github.com/androidseb25/iGotify-Notification-Assistent/raw/branch/main/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/main/install.sh | sudo bash
 ```
 
 > [!WARNING]
 > Never run scripts from the internet without reviewing them first. Download and inspect the script before execution:
 
 ```bash
-curl -sSL https://github.com/androidseb25/iGotify-Notification-Assistent/raw/branch/main/install.sh -o install.sh
+curl -sSL https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/main/install.sh -o install.sh
 less install.sh  # Review the script
 chmod +x install.sh
-./install.sh
+sudo ./install.sh
 ```
 
 #### Uninstallation
@@ -369,13 +369,13 @@ chmod +x install.sh
 To remove iGotify, run:
 
 ```bash
-curl -sSL https://github.com/androidseb25/iGotify-Notification-Assistent/raw/branch/main/install.sh | bash -s -- --uninstall
+curl -sSL https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/main/install.sh | sudo bash -s -- --uninstall
 ```
 
 Or if you have the script locally:
 
 ```bash
-./install.sh --uninstall
+sudo ./install.sh --uninstall
 ```
 
 #### Check Status
