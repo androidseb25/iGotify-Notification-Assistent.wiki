@@ -73,10 +73,13 @@ These tokens are stored in the iGotify Assistant database along with the Gotify 
 
 You can run iGotify in two modes:
 
-| Mode | Description | Pros | Cons |
-|------|-------------|------|------|
-| **Local Instance** | The iOS app communicates directly with Gotify through your local network | Lower latency, no need to expose iGotify port (8681) externally | App/contact images don't work (app can't access internal Gotify URLs for icons) |
-| **External Instance** | The iOS app communicates through the iGotify Assistant | App/contact images work, accessible from anywhere | Requires exposing port 8681, slightly higher latency |
+| Mode | Description | Gotify URL | iGotify URL | Environment Variables | Pros | Cons |
+|------|-------------|:----------:|:-----------:|:---------------------:|------|------|
+| **External Instance** | The iOS app communicates through the iGotify Assistant, automatic registration | Public | Public | Not required | App/contact images work, automatic registration | Requires exposing port 8681 |
+| **Local Instance** | The iOS app communicates directly with Gotify, manual registration via environment variables | Public | Not required | Required (see table down below) | No need to expose iGotify port (8681) externally | App/contact images don't work, manual setup required |
+
+> [!IMPORTANT]
+> Gotify must **always** be accessible via a public URL, regardless of which setup you choose.
 
 > [!TIP]
 > Use **local instance** if you primarily use iGotify within your home network and don't need app icons in notifications.
@@ -95,17 +98,19 @@ You can run iGotify in two modes:
 
 #### Environment Variables
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `GOTIFY_DEFAULTUSER_PASS` | Password for the default user | - |
-| `GOTIFY_URLS` | Gotify server URLs (e.g., `http://gotify` or `https://mygotify.domain.tld`) | - |
-| `GOTIFY_CLIENT_TOKENS` | Client tokens from Gotify (e.g., `cXXXXXXXX`) | - |
-| `SECNTFY_TOKENS` | SecNtfy tokens from the app (e.g., `NTFY-DEVICE-XXXXXX`) | - |
-| `ENABLE_CONSOLE_LOG` | Enable/disable console logging | `true` |
-| `ENABLE_SCALAR_UI` | Enable/disable the API endpoint page | `true` |
+| Variable | Description | External Instance | Local Instance | Default |
+|----------|-------------|:-----------------:|:--------------:|---------|
+| `GOTIFY_DEFAULTUSER_PASS` | Password for the default user | Required | Required | - |
+| `GOTIFY_URLS` | Gotify server URLs (e.g., `http://gotify` or `https://mygotify.domain.tld`) | - | Required | - |
+| `GOTIFY_CLIENT_TOKENS` | Client tokens from Gotify (e.g., `cXXXXXXXX`) | - | Required | - |
+| `SECNTFY_TOKENS` | SecNtfy tokens from the app (e.g., `NTFY-DEVICE-XXXXXX`) | - | Required | - |
+| `ENABLE_CONSOLE_LOG` | Enable/disable console logging | Optional | Optional | `true` |
+| `ENABLE_SCALAR_UI` | Enable/disable the API endpoint page | Optional | Optional | `true` |
 
 > [!NOTE]
-> `GOTIFY_URLS`, `GOTIFY_CLIENT_TOKENS`, and `SECNTFY_TOKENS` are **only required** when Gotify and iGotify are **not** accessible via a public domain. If both services are available over a domain, these can be left empty.
+> `GOTIFY_URLS`, `GOTIFY_CLIENT_TOKENS`, and `SECNTFY_TOKENS` are **only required** when using a **local instance** in the iOS app. If you use an **external instance** (both Gotify and iGotify accessible via public URLs), these can be left empty.
+>
+> **Important:** Gotify must **always** be accessible via a public URL, regardless of which setup you choose.
 
 > [!WARNING]
 > If you set any of the three variables (`GOTIFY_URLS`, `GOTIFY_CLIENT_TOKENS`, `SECNTFY_TOKENS`), you must set **all three**. If any value is missing, the connection will fail.
@@ -335,20 +340,23 @@ docker compose up -d
 
 You can run the assistant as a service on any Linux distribution using the install script.
 
-> [!NOTE]
-> Thanks to @nicedevil007 for writing the original installation guide.
-
 > [!WARNING]
 > After updating your distribution, check if the iGotify service is running.
 
 #### Supported Distributions
 
-| Distribution | Package Manager | Init System |
-|--------------|-----------------|-------------|
-| Debian / Ubuntu | apt | systemd |
-| RHEL / CentOS / Fedora | dnf / yum | systemd |
-| Arch Linux | pacman | systemd |
-| Alpine | apk | OpenRC |
+> [!IMPORTANT]
+> .NET 10.0 requires **GLIBC 2.34 or higher**. Make sure your distribution meets this requirement.
+> If your OS is too old, consider using the [Docker installation](https://github.com/androidseb25/iGotify-Notification-Assistent/wiki#docker) instead.
+
+| Distribution | Package Manager | Init System | Minimum Version (GLIBC 2.34+) |
+|--------------|-----------------|-------------|-------------------------------|
+| Debian | apt | systemd | Debian 12 (Bookworm) |
+| Ubuntu | apt | systemd | Ubuntu 22.04 (Jammy) |
+| RHEL / CentOS / Rocky / Alma | dnf / yum | systemd | Version 9 |
+| Fedora | dnf | systemd | Fedora 35 |
+| Arch Linux | pacman | systemd | Rolling release (always current) |
+| Alpine | apk | OpenRC | Alpine 3.17 (uses musl instead of glibc) |
 
 #### Installation
 
@@ -438,7 +446,12 @@ On the first start, you'll see the welcome screen. Tap the button to continue wi
 
 <a href="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/01.png"><img src="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/01.png" width="250"></a>
 
-### Step 2: Enter Server URLs
+### Step 2: Choose Your Setup
+
+You can choose between two setup methods:
+
+<details>
+<summary><b>Option A: External Instance (Recommended)</b></summary>
 
 Enter your server URLs in the corresponding fields:
 
@@ -452,6 +465,41 @@ Enter your server URLs in the corresponding fields:
 
 After the URL validation is complete, enter your Gotify login credentials.
 
+</details>
+
+<details>
+<summary><b>Option B: Local Instance</b></summary>
+
+If you want to use iGotify without exposing the iGotify port (8681), you can use the local instance setup.
+
+1. Enter only your **Gotify Server URL** (e.g., `https://gotify.domain.tld`)
+2. Enable the **Local Instance** toggle
+
+<a href="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/05.png"><img src="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/05.png" width="250"></a>
+
+3. Enter your Gotify login credentials
+
+<a href="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/06.png"><img src="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/06.png" width="250"></a>
+
+After successful login, you will see a **configuration overview** with the following values:
+
+- **Gotify URL** - Your Gotify server address
+- **Gotify Client Token** - The client token generated by Gotify
+- **SecNtfy Token** - Your device's SecNtfy token
+
+<a href="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/07.png"><img src="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/07.png" width="250"></a>
+
+> [!IMPORTANT]
+> Copy these three values and add them to your iGotify Assistant environment variables:
+> ```bash
+> GOTIFY_URLS='https://gotify.domain.tld'
+> GOTIFY_CLIENT_TOKENS='cXXXXXXXX'
+> SECNTFY_TOKENS='NTFY-DEVICE-XXXXXX'
+> ```
+> After updating the environment variables, restart the iGotify Assistant container/service.
+
+</details>
+
 ### Step 3: Done!
 
 If everything is configured correctly, you're logged in and ready to receive notifications.
@@ -459,6 +507,22 @@ If everything is configured correctly, you're logged in and ready to receive not
 <a href="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/03.png"><img src="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/03.png" width="250"></a>
 
 You will now receive background notifications whenever Gotify receives a message.
+
+---
+
+## FAQ
+
+### How do I find my Notification Token?
+
+The Notification Token may be required for debugging issues with the developer.
+
+To find it:
+1. Open the iGotify app
+2. Go to **Settings**
+3. Navigate to **Development**
+4. Swipe left on **Notification Token** to reveal and copy it
+
+<a href="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/04.png"><img src="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/04.png" width="250"></a>
 
 ---
 
