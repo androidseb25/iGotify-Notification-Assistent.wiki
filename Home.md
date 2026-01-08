@@ -458,8 +458,7 @@ Enter your server URLs in the corresponding fields:
 - **Gotify Server URL** - Your Gotify server address (e.g., `https://gotify.domain.tld`)
 - **iGotify Assistant URL** - Your iGotify assistant address (e.g., `https://igotify.domain.tld`)
 
-> [!TIP]
-> If your server uses a non-standard port, enter it in the dedicated port field instead of including it in the URL.
+> 💡 **Tip:** If your server uses a non-standard port, enter it in the dedicated port field instead of including it in the URL.
 
 <a href="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/02.png"><img src="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/02.png" width="250"></a>
 
@@ -489,14 +488,13 @@ After successful login, you will see a **configuration overview** with the follo
 
 <a href="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/07.png"><img src="https://raw.githubusercontent.com/androidseb25/iGotify-Notification-Assistent/refs/heads/main/images/07.png" width="250"></a>
 
-> [!IMPORTANT]
-> Copy these three values and add them to your iGotify Assistant environment variables:
-> 
-> `GOTIFY_URLS='https://gotify.domain.tld'`
-> `GOTIFY_CLIENT_TOKENS='cXXXXXXXX'`
-> `SECNTFY_TOKENS='NTFY-DEVICE-XXXXXX'`
-> 
-> After updating the environment variables, restart the iGotify Assistant container/service.
+> ⚠️ **Important:** Copy these three values and add them to your iGotify Assistant environment variables.
+> After updating, restart the iGotify Assistant container/service.
+```bash
+GOTIFY_URLS='https://gotify.domain.tld'
+GOTIFY_CLIENT_TOKENS='cXXXXXXXX'
+SECNTFY_TOKENS='NTFY-DEVICE-XXXXXX'
+```
 
 </details>
 
