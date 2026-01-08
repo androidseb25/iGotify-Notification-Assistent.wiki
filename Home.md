@@ -491,11 +491,11 @@ After successful login, you will see a **configuration overview** with the follo
 
 > [!IMPORTANT]
 > Copy these three values and add them to your iGotify Assistant environment variables:
-> ```bash
-> GOTIFY_URLS='https://gotify.domain.tld'
-> GOTIFY_CLIENT_TOKENS='cXXXXXXXX'
-> SECNTFY_TOKENS='NTFY-DEVICE-XXXXXX'
-> ```
+> 
+> `GOTIFY_URLS='https://gotify.domain.tld'`
+> `GOTIFY_CLIENT_TOKENS='cXXXXXXXX'`
+> `SECNTFY_TOKENS='NTFY-DEVICE-XXXXXX'`
+> 
 > After updating the environment variables, restart the iGotify Assistant container/service.
 
 </details>
