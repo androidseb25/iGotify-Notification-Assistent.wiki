@@ -106,6 +106,7 @@ You can run iGotify in two modes:
 | `SECNTFY_TOKENS` | SecNtfy tokens from the app (e.g., `NTFY-DEVICE-XXXXXX`) | - | Required | - |
 | `ENABLE_CONSOLE_LOG` | Enable/disable console logging | Optional | Optional | `true` |
 | `ENABLE_SCALAR_UI` | Enable/disable the API endpoint page | Optional | Optional | `true` |
+| `ENABLE_USER_UI` | Enable/disable the User page for deleting devices from the database | Optional | Optional | `true` |
 
 > [!NOTE]
 > `GOTIFY_URLS`, `GOTIFY_CLIENT_TOKENS`, and `SECNTFY_TOKENS` are **only required** when using a **local instance** in the iOS app. If you use an **external instance** (both Gotify and iGotify accessible via public URLs), these can be left empty.
@@ -150,6 +151,7 @@ SECNTFY_TOKENS=
 # Optional (write boolean values in single quotes)
 ENABLE_CONSOLE_LOG='true'
 ENABLE_SCALAR_UI='true'
+ENABLE_USER_UI='true'
 ```
 
 > [!IMPORTANT]
@@ -212,6 +214,7 @@ services:
       SECNTFY_TOKENS: ${SECNTFY_TOKENS}
       ENABLE_CONSOLE_LOG: ${ENABLE_CONSOLE_LOG}
       ENABLE_SCALAR_UI: ${ENABLE_SCALAR_UI}
+      ENABLE_USER_UI: ${ENABLE_USER_UI}
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/Version"]
       interval: 5s
@@ -295,6 +298,7 @@ services:
       SECNTFY_TOKENS: ${SECNTFY_TOKENS}
       ENABLE_CONSOLE_LOG: ${ENABLE_CONSOLE_LOG}
       ENABLE_SCALAR_UI: ${ENABLE_SCALAR_UI}
+      ENABLE_USER_UI: ${ENABLE_USER_UI}
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/Version"]
       interval: 5s
