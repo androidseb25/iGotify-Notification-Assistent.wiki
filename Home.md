@@ -15,6 +15,7 @@ It bridges [Gotify](https://gotify.net/) - a self-hosted push notification serve
 - Native iOS app with FaceID support
 - Custom notification settings
 - App and contact images for notifications (see note below)
+- OIDC support for Gotify >3.0.0
 
 > [!NOTE]
 > App and contact images only work when **not** using a local instance, as the app cannot access internal Gotify URLs to fetch icons.
@@ -533,10 +534,8 @@ To find it:
 | Status | Feature | Issue |
 |--------|---------|-------|
 | 📝 Planned 202X | macOS Native Application | [#47](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/47) |
-| 📝 Planned 2026 | Add Message Extras support | [#139](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/139) |
 | 📝 Planned 2026 | Custom sound and vibration | [#141](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/141) |
 | 📝 Planned 2026 | Show Expanded Notification in View | [#163](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/163) |
-| 📝 Planned 2026 | Show more Messages via filter | [#191](https://github.com/androidseb25/iGotify-Notification-Assistent/issues/191) |
 
 ---
 
