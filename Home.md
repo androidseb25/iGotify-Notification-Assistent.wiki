@@ -416,6 +416,41 @@ export ASPNETCORE_URLS="http://0.0.0.0:8681"
 export ASPNETCORE_ENVIRONMENT=Production
 dotnet '/opt/iGotify/iGotify Notification Assist.dll'
 ```
+---
+
+## 🌐 Network & Firewall Requirements
+
+To ensure that iGotify works correctly, your network and firewall must allow the required outgoing connections.
+
+If you're using a restrictive firewall (e.g. pfSense, OPNsense, or a corporate firewall), make sure the following TCP ports are allowed:
+
+| Port | Protocol | Direction | Description |
+|------|----------|-----------|-------------|
+| 443 | TCP | Outbound | HTTPS communication with Gotify and push notification services |
+| 5223 | TCP | Outbound | Apple Push Notification service (APNs) connections from iOS/iPadOS devices |
+
+### Important Notes
+
+- **No inbound port forwarding is required** for Apple Push Notification service (APNs).
+- Only **outbound TCP connections** need to be allowed.
+- Port `5223` is primarily used by Apple devices to maintain a persistent connection to APNs.
+- Port `443` is used for HTTPS communication and can also serve as an alternative APNs connection port.
+- Port `5223` must be accessible from the **iPhone or iPad**, not necessarily from the Docker host running the Notification Assistant.
+
+### Troubleshooting
+
+If the Notification Assistant successfully receives messages from your Gotify server but push notifications do not appear on your iPhone or iPad, check the following:
+
+1. Verify that outbound TCP connections on ports `443` and `5223` are allowed by your firewall.
+2. Check whether your firewall (e.g. pfSense or OPNsense) is blocking APNs connections.
+3. Ensure that your iPhone or iPad has an active internet connection.
+4. Verify that the Notification Assistant can reach the configured Gotify server and push notification service.
+5. Check the Notification Assistant container logs for connection errors.
+
+> [!NOTE]
+> These firewall requirements are particularly relevant for networks with restrictive outbound firewall rules. Most home networks allow these connections by default.
+
+For more information, see [Apple's official network requirements for APNs](https://support.apple.com/en-us/101555).
 
 ---
 
