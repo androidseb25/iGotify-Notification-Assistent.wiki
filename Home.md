@@ -102,6 +102,7 @@ You can run iGotify in two modes:
 | Variable | Description | External Instance | Local Instance | Default |
 |----------|-------------|:-----------------:|:--------------:|---------|
 | `GOTIFY_DEFAULTUSER_PASS` | Password for the default user | Required | Required | - |
+| `GOTIFY_REGISTRATION_URLS` | Approved Gotify URLs for new app registrations (see below) | Required for automatic registration | - | Empty (disabled) |
 | `GOTIFY_URLS` | Gotify server URLs (e.g., `http://gotify` or `https://mygotify.domain.tld`) | - | Required | - |
 | `GOTIFY_CLIENT_TOKENS` | Client tokens from Gotify (e.g., `cXXXXXXXX`) | - | Required | - |
 | `SECNTFY_TOKENS` | SecNtfy tokens from the app (e.g., `NTFY-DEVICE-XXXXXX`) | - | Required | - |
@@ -116,6 +117,20 @@ You can run iGotify in two modes:
 
 > [!WARNING]
 > If you set any of the three variables (`GOTIFY_URLS`, `GOTIFY_CLIENT_TOKENS`, `SECNTFY_TOKENS`), you must set **all three**. If any value is missing, the connection will fail.
+
+#### Automatic Registration (External Instance)
+
+Starting with **v1.6.1.0**, set `GOTIFY_REGISTRATION_URLS` to the Gotify base URL entered in the iOS app for **External Instance**. An empty value disables new registrations, including when a user signs out and sets up the app again.
+
+Keep the existing `api-data` Docker volume when upgrading. The Assistant reloads saved registrations from SQLite and resumes push delivery after restart. Manual **Local Instance** setup continues to use the three connection variables above.
+
+If a proxy exposes a public app URL but token validation must use another route to the **same Gotify instance**, use `app-url|validation-url`. Separate multiple entries with semicolons:
+
+```bash
+GOTIFY_REGISTRATION_URLS='https://gotify.example.org|http://gotify;https://gotify2.example.org'
+```
+
+The first entry allows the public app URL `https://gotify.example.org` and validates the token at `http://gotify`; the second allows `https://gotify2.example.org` and validates at that same URL.
 
 #### Multiple Instances
 
@@ -139,6 +154,11 @@ Create a `.env` file in the same directory as your `docker-compose.yaml`:
 
 # Required
 GOTIFY_DEFAULTUSER_PASS=my-very-strong-password
+
+# Approved Gotify URLs for automatic registration with External Instance
+# Use app-url|validation-url when a proxy needs a separate route to the same Gotify instance
+# Separate multiple entries with semicolons
+GOTIFY_REGISTRATION_URLS=
 
 # Connection settings (only required if NOT using a public domain)
 # Examples for GOTIFY_URLS:
@@ -210,6 +230,7 @@ services:
     volumes:
       - api-data:/app/data
     environment:
+      GOTIFY_REGISTRATION_URLS: ${GOTIFY_REGISTRATION_URLS:-}
       GOTIFY_URLS: ${GOTIFY_URLS}
       GOTIFY_CLIENT_TOKENS: ${GOTIFY_CLIENT_TOKENS}
       SECNTFY_TOKENS: ${SECNTFY_TOKENS}
@@ -294,6 +315,7 @@ services:
     volumes:
       - api-data:/app/data
     environment:
+      GOTIFY_REGISTRATION_URLS: ${GOTIFY_REGISTRATION_URLS:-}
       GOTIFY_URLS: ${GOTIFY_URLS}
       GOTIFY_CLIENT_TOKENS: ${GOTIFY_CLIENT_TOKENS}
       SECNTFY_TOKENS: ${SECNTFY_TOKENS}
@@ -497,6 +519,8 @@ Enter your server URLs in the corresponding fields:
 
 - **Gotify Server URL** - Your Gotify server address (e.g., `https://gotify.domain.tld`)
 - **iGotify Assistant URL** - Your iGotify assistant address (e.g., `https://igotify.domain.tld`)
+
+Before registering or re-enrolling, add the Gotify URL from the app to `GOTIFY_REGISTRATION_URLS` in the Assistant's environment and restart the Assistant. An empty setting blocks new registrations, while existing registrations continue to use the SQLite database in `api-data`.
 
 > 💡 **Tip:** If your server uses a non-standard port, enter it in the dedicated port field instead of including it in the URL.
 
